@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ホンマルラジオ出演者 DX営業リスト ＆ ブルーランプ解説</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --orange: #ea580c;
+      --orange-light: #ffedd5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 12px; color: #cbd5e1; }
+
+    .nav-tabs {
+      display: flex; gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px; border-radius: 12px;
+    }
+
+    .nav-tab {
+      border: none; background: transparent; color: #e2e8f0;
+      padding: 9px 18px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; display: flex; align-items: center; gap: 8px;
+    }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .nav-tab.active {
+      background: #ffffff; color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 24px; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 26px; margin-bottom: 20px;
+      box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .hero-banner h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .hero-banner p { font-size: 13.5px; color: var(--text-muted); max-width: 820px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .kpi-note { font-size: 11.5px; color: var(--text-light); margin-top: 4px; }
+
+    .filter-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-header {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    .filter-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .filter-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-2); border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { background: #047857; }
+
+    .filter-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px;
+    }
+    .filter-group label {
+      display: block; font-size: 12px; font-weight: 700;
+      color: var(--text-muted); margin-bottom: 5px;
+    }
+    .filter-group select, .filter-group input {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13.5px; background: #fff; color: var(--text); outline: none;
+    }
+    .filter-group select:focus, .filter-group input:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .chip-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
+    }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.ehime-hot { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
+    .chip.ehime-hot.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+
+    .result-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    .result-count { font-size: 14px; font-weight: 700; color: var(--text-muted); }
+    .result-count span { color: var(--primary); font-size: 18px; }
+
+    .guest-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px;
+    }
+    .guest-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .guest-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+    .badge-region { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-pref { background: var(--orange-light); color: #9a3412; }
+    .badge-industry { background: var(--accent-light); color: #0369a1; }
+    .badge-role { background: var(--purple-light); color: #5b21b6; }
+    .badge-date { background: #f1f5f9; color: var(--text-light); font-weight: 600; }
+
+    .guest-name { font-size: 18px; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .guest-org { font-size: 13.5px; font-weight: 600; color: var(--text-muted); }
+
+    .episode-box {
+      background: var(--surface-2); border-left: 3px solid var(--accent);
+      padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 12.5px; color: var(--text-muted);
+    }
+    .episode-station { font-weight: 700; color: var(--text); margin-bottom: 2px; }
+
+    .dx-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .dx-label {
+      font-size: 11.5px; font-weight: 800; color: #15803d;
+      margin-bottom: 3px; display: flex; align-items: center; gap: 5px;
+    }
+    .dx-text { font-size: 12.5px; color: #166534; }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
+    .status-select {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .status-none { background: #f8fafc; color: #475569; }
+    .status-contact { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .status-meeting { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .status-proposed { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .status-won { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    tr:hover td { background: #f8fafc; }
+
+    /* Page 2: Blue Lamp */
+    .bl-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 36px 32px;
+      margin-bottom: 24px; box-shadow: var(--shadow-md);
+    }
+    .bl-hero-tag {
+      display: inline-block; background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd;
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .bl-hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .bl-hero p { font-size: 15px; color: #e2e8f0; max-width: 820px; }
+
+    .bl-metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; margin-top: 24px;
+    }
+    .bl-metric {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .bl-metric .num { font-size: 26px; font-weight: 800; color: #38bdf8; }
+    .bl-metric .lbl { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px; margin-bottom: 22px; box-shadow: var(--shadow-sm);
+    }
+    .section-title {
+      font-size: 19px; font-weight: 800; color: var(--text);
+      margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+
+    .feature-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .feature-box .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px; background: var(--primary);
+      color: #fff; font-weight: 800; font-size: 13px; margin-bottom: 10px;
+    }
+    .feature-box h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+    .feature-box p { font-size: 13px; color: var(--text-muted); }
+
+    .merit-card {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-radius: 12px; padding: 20px;
+    }
+    .merit-card h3 {
+      font-size: 16px; font-weight: 800; color: var(--primary-dark);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .merit-card p { font-size: 13.5px; color: var(--text-muted); }
+
+    .compare-table th { background: #1e293b; color: #fff; font-size: 13px; }
+    .compare-table td.highlight-col { background: #eff6ff; font-weight: 600; color: var(--primary-dark); }
+
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .plan-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--surface-2);
+    }
+    .plan-card.recommended {
+      border: 2px solid var(--primary); background: #fff; box-shadow: var(--shadow-md);
+    }
+    .plan-name { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .plan-price { font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+    .plan-list { list-style: none; font-size: 13px; color: var(--text-muted); }
+    .plan-list li { padding: 4px 0; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; max-width: 560px; width: 100%;
+      padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); max-height: 90vh; overflow-y: auto;
+    }
+    .modal h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13.5px; font-family: inherit;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .footer-note { text-align: center; font-size: 12px; color: var(--text-light); padding: 24px 0 12px; }
+
+    @media (max-width: 640px) {
+      .guest-grid { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 12px 16px; }
+      .container { padding: 16px; }
+      .nav-tab { padding: 8px 12px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">📻</div>
+        <div>
+          <div class="brand-title">ホンマルラジオ DX営業支援ポータル</div>
+          <div class="brand-sub">株式会社ライフトピア提携 × ブルーランプ（Blue Lamp）業務効率化アプリ提案</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="ページ切替">
+        <button class="nav-tab active" data-page="guests" onclick="switchPage('guests')">
+          <span>📋</span> 出演者DXリスト
+        </button>
+        <button class="nav-tab" data-page="bluelamp" onclick="switchPage('bluelamp')">
+          <span>💡</span> ブルーランプ解説・優位性
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PAGE 1: HONMARU RADIO GUESTS ==================== -->
+    <section id="page-guests" class="page active">
+
+      <div class="hero-banner">
+        <div>
+          <h1>ホンマルラジオ出演者 DX営業ターゲット一覧（愛媛・四国強化版）</h1>
+          <p>
+            愛媛県・四国エリアを中心に、法人経営者からサロン・治療院・飲食店・教室・士業・地域事業オーナーまで「業務効率化・DXアプリが事業として成立しやすい出演者」を幅広く収録。
+            <strong>地域・都道府県・業種・役職・フリーワード</strong>で絞り込み、そのまま営業管理（CSV出力・ステータス保存）に使えます。
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://honmaru-radio.com/category/honmaruehime" target="_blank" rel="noopener" class="btn">📻 愛媛局一覧</a>
+          <a href="https://honmaru-radio.com/searchlist/" target="_blank" rel="noopener" class="btn">🔎 全番組検索</a>
+          <button class="btn btn-primary" onclick="openAddModal()">＋ 出演者を追加</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">表示中のターゲット数</div>
+          <div class="kpi-value" id="kpi-filtered">0</div>
+          <div class="kpi-note" id="kpi-total-note">全登録データ中の件数</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">うち愛媛・四国エリア</div>
+          <div class="kpi-value" id="kpi-shikoku" style="color: var(--orange);">0</div>
+          <div class="kpi-note">地元アプローチ最優先ターゲット</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">経営者・代表・店舗オーナー</div>
+          <div class="kpi-value" id="kpi-exec">0</div>
+          <div class="kpi-note">決裁権を持つDX導入対象</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">アプローチ・商談進行中</div>
+          <div class="kpi-value" id="kpi-active" style="color: var(--success);">0</div>
+          <div class="kpi-note">ステータスが未着手以外の件数</div>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-header">
+          <div class="filter-title">🔍 絞り込み検索（地域・都道府県・業種・役職・ステータス）</div>
+          <div class="filter-actions">
+            <button class="btn" id="view-toggle-btn" onclick="toggleView()">📊 テーブル表示に切替</button>
+            <button class="btn btn-success" onclick="exportCSV()">📥 CSV出力</button>
+            <button class="btn" onclick="resetFilters()">↺ 条件リセット</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="filter-region">地域ブロック</label>
+            <select id="filter-region" onchange="applyFilters()">
+              <option value="">すべての地域</option>
+              <option value="四国">四国（愛媛・香川・高知・徳島）</option>
+              <option value="中国">中国（岡山・広島など）</option>
+              <option value="近畿">近畿（大阪・兵庫・京都など）</option>
+              <option value="関東">関東（東京・千葉・神奈川など）</option>
+              <option value="中部">中部（静岡・新潟・愛知など）</option>
+              <option value="九州・沖縄">九州・沖縄（福岡・長崎・沖縄など）</option>
+              <option value="北海道・東北">北海道・東北</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-pref">都道府県・エリア</label>
+            <select id="filter-pref" onchange="applyFilters()">
+              <option value="">すべての都道府県</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-industry">業種</label>
+            <select id="filter-industry" onchange="applyFilters()">
+              <option value="">すべての業種</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-role">役職区分</label>
+            <select id="filter-role" onchange="applyFilters()">
+              <option value="">すべての役職</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-status">営業ステータス</label>
+            <select id="filter-status" onchange="applyFilters()">
+              <option value="">すべて</option>
+              <option value="未アプローチ">未アプローチ</option>
+              <option value="アポ打診中">アポ打診中</option>
+              <option value="商談中">商談中</option>
+              <option value="提案済み">提案済み</option>
+              <option value="成約">成約</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-search">フリーワード検索</label>
+            <input type="text" id="filter-search" placeholder="例：松山、新居浜、サロン、薬局、飲食..." oninput="applyFilters()" />
+          </div>
+        </div>
+
+        <div class="chip-bar" id="region-chips">
+          <button class="chip active" data-mode="all" onclick="quickFilter('all', '')">全国すべて</button>
+          <button class="chip ehime-hot" data-mode="pref" data-val="愛媛県" onclick="quickFilter('pref', '愛媛県')">🔥 愛媛県のみ</button>
+          <button class="chip ehime-hot" data-mode="region" data-val="四国" onclick="quickFilter('region', '四国')">🍊 四国エリア</button>
+          <button class="chip" data-mode="region" data-val="中国" onclick="quickFilter('region', '中国')">中国</button>
+          <button class="chip" data-mode="region" data-val="近畿" onclick="quickFilter('region', '近畿')">近畿</button>
+          <button class="chip" data-mode="region" data-val="関東" onclick="quickFilter('region', '関東')">関東</button>
+          <button class="chip" data-mode="region" data-val="中部" onclick="quickFilter('region', '中部')">中部</button>
+          <button class="chip" data-mode="region" data-val="九州・沖縄" onclick="quickFilter('region', '九州・沖縄')">九州・沖縄</button>
+          <button class="chip" data-mode="region" data-val="北海道・東北" onclick="quickFilter('region', '北海道・東北')">北海道・東北</button>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <div class="result-count">検索結果：<span id="result-num">0</span> 件</div>
+        <div style="font-size: 12px; color: var(--text-light);">
+          ※ 営業ステータスと追加データはブラウザ（localStorage）に自動保存されます
+        </div>
+      </div>
+
+      <div id="guest-cards-container" class="guest-grid"></div>
+
+      <div id="guest-table-container" class="table-wrap" style="display: none;">
+        <table>
+          <thead>
+            <tr>
+              <th>氏名 / 会社・屋号</th>
+              <th>地域 / 都道府県 / 局</th>
+              <th>業種</th>
+              <th>役職</th>
+              <th>出演番組・公開日</th>
+              <th>ブルーランプDX提案ポイント</th>
+              <th>営業ステータス</th>
+            </tr>
+          </thead>
+          <tbody id="guest-table-body"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 2: BLUE LAMP SYSTEM OVERVIEW ==================== -->
+    <section id="page-bluelamp" class="page">
+
+      <div class="bl-hero">
+        <div class="bl-hero-tag">BLUE LAMP（ブルーランプ）｜運営：株式会社命（特許出願中）</div>
+        <h1>「AIエージェントは、資産になる。」<br>業務効率化アプリ開発・営業におけるブルーランプの圧倒的優位性</h1>
+        <p>
+          ChatGPTやCursor、Claude Codeなど各社AIエージェントが日々進化する中、なぜライフトピア様との業務提携において
+          <strong>ブルーランプ（Blue Lamp）</strong>を軸にシステム開発・DX提案を行うべきなのか？
+          技術的特徴・他社比較・ビジネスモデルの3つの視点で整理しました。
+        </p>
+
+        <div class="bl-metrics">
+          <div class="bl-metric">
+            <div class="num">0名</div>
+            <div class="lbl">運営会社（株式会社命）の専任エンジニア数</div>
+          </div>
+          <div class="bl-metric">
+            <div class="num">98%</div>
+            <div class="lbl">AIエージェントが記述したコード割合</div>
+          </div>
+          <div class="bl-metric">
+            <div class="num">672回</div>
+            <div class="lbl">1ヶ月あたりの本番リリース回数（2026年実績）</div>
+          </div>
+          <div class="bl-metric">
+            <div class="num">導入済み</div>
+            <div class="lbl">株式会社ホンマルブロードキャスティング法人利用中</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><span>1️⃣</span> ブルーランプの基本思想：「使い捨てAI」から「資産になるAI」へ</div>
+        <div class="section-desc">
+          従来の生成AIは「チャットで毎回プロンプトを説明し直し、会話が終われば消える（使い捨て）」ものでした。ブルーランプは業務手順そのものをAIエージェントとして手元に残し、育成・共有・販売できるプラットフォームです。
+        </div>
+        <div class="grid-4">
+          <div class="feature-box">
+            <div class="step-num">1</div>
+            <h3>作る（Create）</h3>
+            <p>自社の業務手順や専門知識を自然言語で対話しながらエージェント化。他人が作った優良エージェントを借りて始めることも可能。</p>
+          </div>
+          <div class="feature-box">
+            <div class="step-num">2</div>
+            <h3>任せる（Delegate）</h3>
+            <p>毎回ゼロから指示出しせず、定型業務・開発・経理・発信をそのまま丸投げ。スマホアプリ「Bトーク」からいつでも指示可能。</p>
+          </div>
+          <div class="feature-box">
+            <div class="step-num">3</div>
+            <h3>育てる（Grow）</h3>
+            <p>出力結果を修正・フィードバックするほどエージェントが賢くなり、社内の「辞めないAI社員」として手元に蓄積され続ける。</p>
+          </div>
+          <div class="feature-box">
+            <div class="step-num">4</div>
+            <h3>分ける・売る（Share/Sell）</h3>
+            <p>育てたエージェントを他社やクライアントへ貸与・販売（ブルーランプ マーケット）。<strong>中身（プロンプト）は秘匿</strong>したまま収益化可能。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><span>2️⃣</span> 他社AIエージェントが進化する中でも「ブルーランプを選ぶ4つの決定的な理由」</div>
+        <div class="section-desc">
+          現在、ChatGPT（GPTs）、Claude Code、Cursor、Windsurf、Dify/n8nなど強力なAIツールが乱立しています。それらと比較した際、中小企業・地域事業者・ホンマルラジオ出演者向けのDX受託開発においてブルーランプが優れている理由は以下の4点です。
+        </div>
+
+        <div class="grid-2">
+          <div class="merit-card">
+            <h3><span>📱</span> ① 納品後の現場定着力が段違い（スマホアプリ「Bトーク」）</h3>
+            <p>
+              CursorやClaude Code単体は「エンジニア向け黒い画面（IDE/CLI）」であり、地方の店舗オーナーや経営者にはハードルが高いのが実情です。ブルーランプは開発をVS Codeで行いつつ、<strong>ユーザーはスマホの「Bトーク」からLINE感覚で話しかけるだけ</strong>でPC側のエージェントが自動稼働して結果を返してくれます。
+            </p>
+          </div>
+
+          <div class="merit-card">
+            <h3><span>🔒</span> ② 「中身を隠して」横展開・サブスク販売ができる</h3>
+            <p>
+              通常のGPTsやノーコードツールはノウハウが流出しやすく、受託開発では「1社ごとにゼロから作って終わり（労働集約）」になりがちです。ブルーランプは<strong>作り手のプロンプトや設計思想を相手に見せずに</strong>エージェントを提供・課金できるため、「愛媛のサロンや薬局で成功したDXアプリを、全国の同業出演者へ横展開」できます。
+            </p>
+          </div>
+
+          <div class="merit-card">
+            <h3><span>⚙️</span> ③ 要件定義〜モック〜デプロイまで工程別エージェントが標準装備</h3>
+            <p>
+              VS Code拡張（<code>mikoto.bluelamp</code>）内に、要件定義・視覚的HTML/CSSモックアップ生成・データモデル設計・実装・Google Cloud Runデプロイを支援する専門エージェントが統合。複数エージェントの並列稼働を「通知ベル」で直感的に管理でき、商談後すぐにプロトタイプを顧客に提示できます。
+            </p>
+          </div>
+
+          <div class="merit-card">
+            <h3><span>📻</span> ④ 「ホンマルラジオ本体が既に導入済み」という最強の営業フック</h3>
+            <p>
+              公式導入企業一覧に<strong>株式会社ホンマルブロードキャスティング（ホンマルラジオ）</strong>が明記されています。出演者への営業時、「番組運営元のホンマルラジオでも導入しているAIシステムを使って、御社専用の業務効率化アプリを作ります」と提案できるため、新規営業とは比較にならない信頼感で商談に入れます。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><span>3️⃣</span> 主要AIエージェントツールとの機能・ビジネス比較表</div>
+        <div class="section-desc">
+          「開発者向けの汎用AI」と「中小企業DX・受託パートナー向けのブルーランプ」の違いを一目で比較できます。
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th style="background:#1d4ed8;">🔵 ブルーランプ（Blue Lamp）</th>
+                <th>Claude Code / Cursor（単体）</th>
+                <th>ChatGPT（GPTs）</th>
+                <th>Dify / n8n（ワークフロー）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主なターゲット</strong></td>
+                <td class="highlight-col">非エンジニア業務担当者・DX導入企業・受託パートナー</td>
+                <td>プロのソフトウェアエンジニア</td>
+                <td>個人・汎用チャット利用者</td>
+                <td>IT担当者・自動化エンジニア</td>
+              </tr>
+              <tr>
+                <td><strong>ユーザー操作UI</strong></td>
+                <td class="highlight-col">スマホ「Bトーク」で話すだけ（裏でVS Codeが稼働）</td>
+                <td>エディタ・ターミナル画面（技術知識必須）</td>
+                <td>ブラウザチャット（ローカルPC操作不可）</td>
+                <td>Web管理画面・API連携設定が必要</td>
+              </tr>
+              <tr>
+                <td><strong>開発〜デプロイ一貫性</strong></td>
+                <td class="highlight-col">◎ 要件定義・モック生成・実装・Cloud Run配備まで内蔵</td>
+                <td>○ コーディングは強力だが工程管理は自前</td>
+                <td>△ 単発コード生成のみ</td>
+                <td>△ アプリUI構築やデプロイは別ツール併用</td>
+              </tr>
+              <tr>
+                <td><strong>ノウハウ保護・販売</strong></td>
+                <td class="highlight-col">◎ プロンプト非公開でエージェント貸与・従量/月額販売可</td>
+                <td>× ソース一式納品（横展開の仕組みなし）</td>
+                <td>△ Store公開はあるが収益化・秘匿性が弱い</td>
+                <td>△ ワークフローJSONの複製リスクあり</td>
+              </tr>
+              <tr>
+                <td><strong>定期自動実行（定期便）</strong></td>
+                <td class="highlight-col">◎ 毎日・毎週の定時実行を標準運用（実績14本以上稼働）</td>
+                <td>× 別途cronやCI構築が必要</td>
+                <td>△ 簡易タスクのみ</td>
+                <td>○ スケジュールトリガー対応</td>
+              </tr>
+              <tr>
+                <td><strong>導入コスト感</strong></td>
+                <td class="highlight-col">本体無料〜月9,800円 ＋ 各自のClaude契約</td>
+                <td>月20〜200ドル（ツール＋API費）</td>
+                <td>月20ドル〜</td>
+                <td>クラウド月額課金 or サーバー維持費</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><span>4️⃣</span> ブルーランプの料金体系 ＆ 導入構成</div>
+        <div class="section-desc">
+          ブルーランプは「器（プラットフォーム＋Bトーク＋VS Code拡張）」を提供し、AIの頭脳としてAnthropic社の「Claude（Pro/Max等）」を各自で契約して接続するモデルです。
+        </div>
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-name">Free プラン</div>
+            <div class="plan-price">無料 <span style="font-size:13px; color:var(--text-light); font-weight:600;">/ 月</span></div>
+            <ul class="plan-list">
+              <li>✅ エージェント起動：<strong>月 300回</strong></li>
+              <li>✅ 保存容量：<strong>10MB</strong></li>
+              <li>✅ つなげる道具・呼び出し量：<strong>上限なし</strong></li>
+              <li>💡 初回テスト・顧客デモ用に最適</li>
+            </ul>
+          </div>
+          <div class="plan-card recommended">
+            <div class="plan-name">Pro プラン <span class="badge badge-region">実用おすすめ</span></div>
+            <div class="plan-price">1,980円 <span style="font-size:13px; color:var(--text-light); font-weight:600;">/ 月（税込）</span></div>
+            <ul class="plan-list">
+              <li>✅ エージェント起動：<strong>月 3,000回</strong></li>
+              <li>✅ 保存容量：<strong>1GB</strong></li>
+              <li>✅ 年払いなら 19,800円（2ヶ月分お得）</li>
+              <li>💡 中小企業1社の日常DX運用に十分な枠</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">Max プラン</div>
+            <div class="plan-price">9,800円 <span style="font-size:13px; color:var(--text-light); font-weight:600;">/ 月（税込）</span></div>
+            <ul class="plan-list">
+              <li>✅ エージェント起動：<strong>上限なし</strong></li>
+              <li>✅ 保存容量：<strong>10GB</strong></li>
+              <li>✅ 年払いなら 98,000円</li>
+              <li>💡 開発パートナー・複数案件並列開発向け</li>
+            </ul>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-light); margin-top:12px;">
+          ※ 上記とは別に、AIの頭脳となる Anthropic「Claude」の契約（Claude Pro 等）が別途必要です。マーケットで他者のエージェントを借りる場合は使った分だけの従量課金となります。
+        </p>
+      </div>
+
+      <div class="section-card" style="border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+        <div class="section-title"><span>🚀</span> ライフトピア提携 × 愛媛・四国から始めるDX営業勝ちパターン</div>
+        <div class="section-desc">
+          愛媛（松山・新居浜・東温・今治など）からスタートし、四国・全国へ広げる4ステップの営業・開発スキームです。
+        </div>
+        <div class="grid-4">
+          <div class="feature-box" style="background:#fff;">
+            <div class="step-num" style="background:var(--success);">Step 1</div>
+            <h3>地元の放送切り口で商談</h3>
+            <p>愛媛局・新居浜局・道後大和屋局などの出演者へ「ホンマルラジオを拝聴しました。ラジオ本体も導入中のAI基盤で御社専用アプリを試作しませんか？」と接触。</p>
+          </div>
+          <div class="feature-box" style="background:#fff;">
+            <div class="step-num" style="background:var(--success);">Step 2</div>
+            <h3>面談中〜翌日にモック提示</h3>
+            <p>ブルーランプの要件定義〜HTMLモック自動生成機能を使い、商談の場または翌日には動くプロトタイプを提示。地元の小規模店でも導入決裁が早い。</p>
+          </div>
+          <div class="feature-box" style="background:#fff;">
+            <div class="step-num" style="background:var(--success);">Step 3</div>
+            <h3>Bトークで現場定着</h3>
+            <p>サロン予約・顧客カルテ・見積作成・SNS投稿などをスマホ「Bトーク」から音声や一言で指示できる形で納品し、ITが苦手なオーナーでも即運用。</p>
+          </div>
+          <div class="feature-box" style="background:#fff;">
+            <div class="step-num" style="background:var(--success);">Step 4</div>
+            <h3>業種別テンプレート横展開</h3>
+            <p>愛媛で成功した「エステ用」「整体用」「飲食・観光用」「薬局・士業用」エージェントをブルーランプ上でパッケージ化し、四国・全国の出演者へ横展開。</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="footer-note">
+      作成日：2026年12月20日 ｜ 情報参照：ホンマルラジオ公式（honmaru-radio.com）、株式会社ライフトピア（lifetopia.jp）、ブルーランプ公式（bluelamp.ai）
+    </div>
+  </main>
+
+  <!-- Add Guest Modal -->
+  <div class="modal-backdrop" id="add-modal">
+    <div class="modal">
+      <h2>＋ ホンマルラジオ出演者を追加</h2>
+      <div class="form-row"><label>氏名 *</label><input type="text" id="new-name" placeholder="例：山田 太郎" /></div>
+      <div class="form-row"><label>会社名・屋号・団体名</label><input type="text" id="new-org" placeholder="例：株式会社〇〇 / 〇〇サロン" /></div>
+      <div class="form-row">
+        <label>地域ブロック *</label>
+        <select id="new-region">
+          <option value="四国">四国</option>
+          <option value="中国">中国</option>
+          <option value="近畿">近畿</option>
+          <option value="関東">関東</option>
+          <option value="中部">中部</option>
+          <option value="九州・沖縄">九州・沖縄</option>
+          <option value="北海道・東北">北海道・東北</option>
+        </select>
+      </div>
+      <div class="form-row"><label>都道府県</label><input type="text" id="new-pref" placeholder="例：愛媛県" value="愛媛県" /></div>
+      <div class="form-row"><label>放送局名</label><input type="text" id="new-station" placeholder="例：ホンマルラジオ愛媛" /></div>
+      <div class="form-row">
+        <label>業種</label>
+        <select id="new-industry">
+          <option value="美容・サロン・エステ">美容・サロン・エステ</option>
+          <option value="医療・薬局・整体・健康">医療・薬局・整体・健康</option>
+          <option value="飲食・宿泊・観光・食品">飲食・宿泊・観光・食品</option>
+          <option value="コンサル・教育・研修・スクール">コンサル・教育・研修・スクール</option>
+          <option value="建築・内装・デザイン・アート">建築・内装・デザイン・アート</option>
+          <option value="IT・メディア・制作">IT・メディア・制作</option>
+          <option value="士業・金融・不動産・保険">士業・金融・不動産・保険</option>
+          <option value="福祉・NPO・地域活動">福祉・NPO・地域活動</option>
+          <option value="エンタメ・音楽・出版・スポーツ">エンタメ・音楽・出版・スポーツ</option>
+          <option value="自動車・運送・サービス業">自動車・運送・サービス業</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>役職区分</label>
+        <select id="new-role">
+          <option value="代表取締役・社長・CEO">代表取締役・社長・CEO</option>
+          <option value="代表・オーナー・主宰">代表・オーナー・主宰</option>
+          <option value="院長・医師・薬剤師・専門家">院長・医師・薬剤師・専門家</option>
+          <option value="理事・理事長・会長">理事・理事長・会長</option>
+          <option value="講師・コーチ・カウンセラー">講師・コーチ・カウンセラー</option>
+          <option value="個人事業主・フリーランス・その他">個人事業主・フリーランス・その他</option>
+        </select>
+      </div>
+      <div class="form-row"><label>詳細肩書</label><input type="text" id="new-title" placeholder="例：代表オーナー" /></div>
+      <div class="form-row"><label>番組名・テーマ</label><input type="text" id="new-episode" placeholder="例：〇〇チャンネル 第1回" /></div>
+      <div class="form-row"><label>ブルーランプDX提案ポイント</label><textarea id="new-dx" rows="2" placeholder="例：Bトーク連携による予約確認・カルテ管理アプリ"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeAddModal()">キャンセル</button>
+        <button class="btn btn-primary" onclick="saveNewGuest()">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== EXPANDED REAL HONMARU RADIO DATASET (90+ ENTRIES, EHIME & SHIKOKU FOCUS) ====================
+    const INITIAL_GUESTS = [
+      // ==================== 愛媛県（松山・新居浜・東温・今治・大洲・宇和島等）====================
+      { id: "eh-001", name: "中村 隆（中村タカシ）", org: "株式会社ライフトピア / 株式会社ホンマルブロードキャスティング", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛（本部）", industry: "IT・メディア・制作", role: "理事・理事長・会長", title: "代表取締役会長", date: "2024/12/23", episode: "中村タカシの爆裂ラジオ！ / CLOSEUP DAITOTIME", url: "https://honmaru-radio.com/housoubu10930/", dxIdea: "提携パートナー中核。加盟100局・出演者向けの共通DXテンプレート開発およびブルーランプ導入推進のキーマン。" },
+      { id: "eh-002", name: "奥村 敏仁", org: "道後温泉 大和屋本店 / 道後・大和屋局", region: "四国", pref: "愛媛県", station: "ホンマルラジオ道後・大和屋", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "代表取締役社長 / 局代表", date: "2025/05/01", episode: "声でつづる愛媛の百科事典", url: "https://info.honmaru-radio.com/", dxIdea: "老舗旅館の多言語インバウンド問い合わせ対応AI、予約・客室清掃ステータス管理をBトークで完結する業務アプリ。" },
+      { id: "eh-003", name: "坪井 利勝", org: "有限会社坪井インテリアサービス / カーテンショップ窓花工房 / 株式会社アメージングエアー", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "建築・内装・デザイン・アート", role: "代表取締役・社長・CEO", title: "代表取締役会長 / 新居浜局代表", date: "2025/06/01", episode: "パワースポット ちょ～さ～じゃ～新居浜", url: "https://honmaru-radio.com/tsubochan1688/", dxIdea: "内装・カーテン採寸見積書、施工写真管理の自動化、ショールーム来場客向けフォローCRMアプリ。新居浜局出演者への紹介ハブにも最適。" },
+      { id: "eh-004", name: "帽子 大輔", org: "道後山の手ホテル", region: "四国", pref: "愛媛県", station: "檸檬俱楽部愛媛", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "代表取締役 / 愛媛県議会議員", date: "2021/08/06", episode: "第183回 松山グルメの旅シリーズ", url: "https://honmaru-radio.com/category/honmarulemonclub", dxIdea: "ホテル宴会・ブライダル見積管理、インバウンド顧客対応、地域観光案内チャットボット。" },
+      { id: "eh-005", name: "大野 貴広", org: "五城フードサービス株式会社", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2022/10/15", episode: "ちょ～さ～じゃ～新居浜 第1236回", url: "https://honmaru-radio.com/category/honmaruniihama/?nowMonth=2022_10", dxIdea: "飲食複数店舗の食材発注・原価計算・シフト表作成をBトークから一括指示できる店舗管理アプリ。" },
+      { id: "eh-006", name: "関川 友恵", org: "株式会社 輪ON（わおん）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2026/10/09", episode: "ちょ～さ～じゃ～新居浜 第2538回", url: "https://honmaru-radio.com/category/honmaruniihama", dxIdea: "法人向け研修・コンサル案件の進捗管理、クライアント別議事録要約＆請求書自動作成アプリ。" },
+      { id: "eh-007", name: "横井 康真", org: "株式会社 車楽（しゃらく）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ道後・大和屋", industry: "自動車・運送・サービス業", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2022/07/16", episode: "車の洗車 それではいけんぞな。洗車のプロが語ります。", url: "https://honmaru-radio.com/category/honmarudogoyamatoya", dxIdea: "洗車・コーティング・ラッピング施工の予約管理、車両別施工履歴カルテ、リピート案内LINE自動送信アプリ。" },
+      { id: "eh-008", name: "高野（松山店副店長）", org: "株式会社 車楽 松山店", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "自動車・運送・サービス業", role: "代表・オーナー・主宰", title: "松山店 副店長", date: "2017/02/15", episode: "CAR LIFE 車楽ラジオ ラッピングフィルムについて", url: "https://honmaru-radio.com/category/honmaruehime/?nowMonth=2017_2", dxIdea: "店舗スタッフ向けの作業写真Before/After自動整理＆見積作成サポートアプリ。" },
+      { id: "eh-009", name: "石田クリーニング 松山工場（担当）", org: "株式会社石田クリーニング", region: "四国", pref: "愛媛県", station: "わくわくアルファスタジオ", industry: "自動車・運送・サービス業", role: "個人事業主・フリーランス・その他", title: "松山工場 しみぬき担当", date: "2021/05/01", episode: "チャットちょっとアルファ #0208", url: "https://honmaru-radio.com/category/honmarualphastudio", dxIdea: "特殊しみぬき受付時の衣類状態撮影→顧客への仕上がり見積自動送信＆店舗間配送管理。" },
+      { id: "eh-010", name: "今井（社長）", org: "有限会社ノリテック", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "建築・内装・デザイン・アート", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2026/06/19", episode: "ここでしか聞けないハナシ 第2回「真似はしない。本物しか、置かない。」", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "専門機材・商品台帳の在庫管理、取引先見積書・納品書のBトーク音声作成アプリ。" },
+      { id: "eh-011", name: "清水（代表）", org: "M&N株式会社 訪問看護ステーション", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "医療・薬局・整体・健康", role: "代表・オーナー・主宰", title: "代表", date: "2017/02/15", episode: "ホンマルラジオ愛媛 ゲスト出演", url: "https://honmaru-radio.com/category/honmaruehime/?nowMonth=2017_2", dxIdea: "訪問看護スタッフの訪問ルート最適化、音声入力での看護記録・申し送り自動生成（大幅な残業削減）。" },
+      { id: "eh-012", name: "得居 洋美", org: "santeソフト整体院", region: "四国", pref: "愛媛県", station: "わくわくアルファスタジオ", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "院長", date: "2021/06/01", episode: "わくわくアルファスタジオ ゲスト出演", url: "https://stage.honmaru-radio.com/category/honmarualphastudio", dxIdea: "整体院の予約管理、初診問診票デジタル化、施術後のセルフケア動画・メッセージ自動配信アプリ。" },
+      { id: "eh-013", name: "川村 理香", org: "フェムテックエステサロン nanairo（松山市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表（歴13年）", date: "2026/02/05", episode: "笑声配達人 第175回 / ちょ～さ～じゃ～新居浜 第1272回", url: "https://honmaru-radio.com/tsubochan0175/", dxIdea: "エステサロン向け顧客カルテ音声入力、カウンセリング記録、回数券残数管理＆次回予約リマインドアプリ。" },
+      { id: "eh-014", name: "中川 由妃江", org: "beauty salon ルナ・フィオラ（松山市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2025/03/02", episode: "ちょ～さ～じゃ～新居浜 第1995回", url: "https://www.honmaru-radio.com/chousyazya2015/", dxIdea: "美容サロン・マルシェイベント出展管理、物販在庫管理、顧客フォローLINE文案の自動生成。" },
+      { id: "eh-015", name: "松永 千明", org: "エステサロン Viage", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2022/08/13", episode: "ちょ～さ～じゃ～新居浜 第1168回", url: "https://honmaru-radio.com/chousyazya1190/", dxIdea: "サロン予約空き枠のSNS自動投稿、顧客誕生日・来店周期に合わせた自動フォロー通知アプリ。" },
+      { id: "eh-016", name: "エステサロン Dociel オーナー", org: "エステサロン Dociel（松山市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "オーナー", date: "2024/02/20", episode: "ちょ～さ～じゃ～新居浜 第1664回", url: "https://honmaru-radio.com/chousyazya1702/", dxIdea: "1人サロンオーナー向けの予約・会計・確定申告用売上集計のBトーク自動化。" },
+      { id: "eh-017", name: "真部 理絵", org: "リラクゼーションスペース Lino", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2025/01/31", episode: "ちょ～さ～じゃ～新居浜 第1967回", url: "https://www.honmaru-radio.com/chousyazya1986/", dxIdea: "リラクゼーション店舗の施術メニュー提案書・顧客カルテ管理・口コミ返信自動化アプリ。" },
+      { id: "eh-018", name: "北村 麻理映", org: "MTKサービス", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2026/11/09", episode: "ちょ～さ～じゃ～新居浜 第2566回", url: "https://honmaru-radio.com/category/honmaruniihama", dxIdea: "サービス業の顧客管理・請求業務・SNS発信をBトークで半自動化する業務パック。" },
+      { id: "eh-019", name: "竹田 晶子", org: "fuwariha（ふわりは）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2026/11/09", episode: "ちょ～さ～じゃ～新居浜 第2566回", url: "https://honmaru-radio.com/category/honmaruniihama", dxIdea: "美容・健康サロン向けカウンセリングシート電子化＆顧客別ホームケア提案PDF自動生成。" },
+      { id: "eh-020", name: "松本 理恵", org: "耳つぼダイエットサロン SmiRin（スマイリン）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2026/05/28", episode: "ちょ～さ～じゃ～新居浜 第2409回", url: "https://honmaru-radio.com/chousyazya2529/", dxIdea: "ダイエット指導顧客の食事・体重記録をLINE/Bトークで受け取り自動アドバイス返信する伴走アプリ。" },
+      { id: "eh-021", name: "山本 久美子", org: "癒しのアロマセラピー Smooth（スムース）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2022/12/18", episode: "ちょ～さ～じゃ～新居浜 第1286回", url: "https://honmaru-radio.com/chousyazya1309/", dxIdea: "アロマブレンドレシピ管理、講座・ワークショップ予約受付＆教材PDF配布自動化。" },
+      { id: "eh-022", name: "宮岡 宗平", org: "chocolateヘアサロン", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2026/10/06", episode: "えひめ本気ラジオ 第150回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "美容室向け顧客カルテ（施術履歴・カラー配合メモ）の音声入力＆次回予約リマインド配信アプリ。" },
+      { id: "eh-023", name: "石井 千幸", org: "D-FAM（ミセスオブザイヤー日本大会準GP）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "代表", date: "2026/01/05", episode: "ちょ～さ～じゃ～新居浜 第2276回", url: "https://honmaru-radio.com/chousyazya2395/", dxIdea: "ウォーキング・ビューティーレッスン生徒の予約管理、イベント出演スケジュール調整アプリ。" },
+      { id: "eh-024", name: "直野 朱美", org: "ACCORD MUSIC（新居浜市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ新居浜", industry: "コンサル・教育・研修・スクール", role: "代表・オーナー・主宰", title: "代表（音楽教室運営・演奏家）", date: "2025/01/15", episode: "笑声配達人 第134回", url: "https://honmaru-radio.com/tsubochan1690/", dxIdea: "音楽教室の生徒月謝管理・振替レッスン予約・発表会プログラム自動作成アプリ。" },
+      { id: "eh-025", name: "明賀 真由美", org: "マユミデザインオフィス（愛媛）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "建築・デザイン・アート", role: "代表・オーナー・主宰", title: "代表", date: "2017/07/06", episode: "今日もSHOW BY HANJO 第4回", url: "https://honmaru-radio.com/showbyhanjo0004/", dxIdea: "デザイン制作案件のヒアリングシート整理・初稿提案構成案・クライアント修正指示管理アプリ。" },
+      { id: "eh-026", name: "鶴見 恵子", org: "株式会社森と暮らし舎（東温市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "福祉・NPO・地域活動", role: "代表取締役・社長・CEO", title: "代表", date: "2026/11/15", episode: "とうおん、ロックオン！ラジオ 第30回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "地域体験イベント・移住相談の予約受付、参加者連絡、アンケート集計の自動化エージェント。" },
+      { id: "eh-027", name: "藤井 由紀枝", org: "どぶろく工房 由紀っ娘（東温市・農家レストラン）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "代表", date: "2026/11/01", episode: "とうおん、ロックオン！ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "農家レストラン・どぶろく工房の在庫管理、通販注文処理、SNS告知文の毎朝自動生成エージェント。" },
+      { id: "eh-028", name: "炭焼 鉄板焼 KUMA", org: "炭焼 鉄板焼 KUMA（松山市・三津浜焼き）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "店主・オーナー", date: "2026/11/14", episode: "田中エリナ応援ラジオ 第54回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "飲食店の予約受付・インバウンド向け英語メニュー自動生成・日次売上集計Bトークアプリ。" },
+      { id: "eh-029", name: "GOOD THINGS オーナー", org: "GOOD THINGS（松山市銀天街）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "オーナー", date: "2026/11/13", episode: "田中エリナ応援ラジオ 第53回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "商店街小売店舗の在庫管理、Instagram投稿文・POP自動作成、イベント集客通知アプリ。" },
+      { id: "eh-030", name: "味加久食堂 オーナー", org: "味加久食堂（松山市銀天街）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "店主", date: "2026/04/21", episode: "田中エリナ応援ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "老舗食堂の仕入れメモ音声入力、日替わりメニューSNS配信、常連客向けお知らせ自動化。" },
+      { id: "eh-031", name: "小川 実", org: "一般社団法人 相続診断協会（愛媛5周年）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "士業・金融・不動産・保険", role: "理事・理事長・会長", title: "代表理事", date: "2026/11/09", episode: "浜田政子のRun Smile 第24回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "相続診断ヒアリングシートの自動作成・士業紹介マッチング・顧客進捗管理エージェント。" },
+      { id: "eh-032", name: "井谷 重人", org: "CIL星空（松山市・自立生活センター）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "福祉・NPO・地域活動", role: "代表・オーナー・主宰", title: "代表", date: "2026/09/21", episode: "はるはるの ゆる〜く美魔女塾", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "福祉事業所向けシフト作成・支援記録の音声→帳票自動生成（Bトークで現場スタッフが報告するだけ）。" },
+      { id: "eh-033", name: "芝（フリースクールおん）", org: "横河原ぷらっとHOME / フリースクールおん（東温市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "福祉・NPO・地域活動", role: "代表・オーナー・主宰", title: "運営代表", date: "2026/09/13", episode: "とうおん、ロックオン！ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "保護者連絡・活動日報自動作成・寄付者/地域サポーター向け活動報告レポート生成。" },
+      { id: "eh-034", name: "元山 美智子", org: "里山自然工房（東温市奥松瀬川）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "代表", date: "2026/07/05", episode: "とうおん、ロックオン！ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "地域特産品の直売・通販注文管理、マルシェ出店スケジュール・在庫管理アプリ。" },
+      { id: "eh-035", name: "沼 雄索", org: "東温市青年農業者協議会", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "飲食・宿泊・観光・食品", role: "理事・理事長・会長", title: "会長", date: "2026/10/25", episode: "とうおん、ロックオン！ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "農作業日誌の音声入力、出荷予測・直売所在庫連携、農業体験イベント予約アプリ。" },
+      { id: "eh-036", name: "横田 賢治", org: "勇気づけメンタルトレーナー（愛媛）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "コンサル・教育・研修・スクール", role: "講師・コーチ・カウンセラー", title: "代表・トレーナー", date: "2026/10/16", episode: "美魔女からのメッセージ 第210回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "教育・講演依頼の受付管理、講座テキスト・受講生フォローメール自動作成アプリ。" },
+      { id: "eh-037", name: "愛洲 恵", org: "一般社団法人 Nurture Arts Toon / 東温市民劇団", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "エンタメ・音楽・出版・スポーツ", role: "理事・理事長・会長", title: "理事・主宰", date: "2026/08/30", episode: "とうおん、ロックオン！ラジオ", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "公演チケット予約管理、団員稽古スケジュール調整、助成金申請書類ドラフト生成。" },
+      { id: "eh-038", name: "松岡 由子（YUUKOTO）", org: "おこと塾（松山市）", region: "四国", pref: "愛媛県", station: "ホンマルラジオ愛媛", industry: "エンタメ・音楽・出版・スポーツ", role: "代表・オーナー・主宰", title: "主宰・音楽家", date: "2026/11/30", episode: "松岡由子のおこと塾 第72回", url: "https://honmaru-radio.com/category/honmaruehime", dxIdea: "お箏教室の生徒レッスン日程調整・月謝管理・演奏会案内ページ自動作成。" },
+      { id: "eh-039", name: "宮谷 圭一", org: "松山新地プロジェクト クエストフォーアート", region: "四国", pref: "愛媛県", station: "檸檬俱楽部愛媛", industry: "建築・デザイン・アート", role: "代表・オーナー・主宰", title: "代表", date: "2021/05/01", episode: "ミヤケ・トノ・ハル 第219回", url: "https://honmaru-radio.com/category/honmarulemonclub", dxIdea: "アートイベント企画管理、協賛企業リスト＆企画提案書自動生成アプリ。" },
+      { id: "eh-040", name: "石鎚 山太郎", org: "愛媛プロレス", region: "四国", pref: "愛媛県", station: "わくわくアルファスタジオ", industry: "エンタメ・音楽・出版・スポーツ", role: "理事・理事長・会長", title: "副代表", date: "2021/04/01", episode: "わくわくアルファスタジオ ゲスト出演", url: "https://stage.honmaru-radio.com/category/honmarualphastudio", dxIdea: "地域興行・イベント派遣依頼受付、グッズ在庫管理、ファンクラブ配信自動化。" },
+
+      // ==================== 四国他県（香川・高知）====================
+      { id: "sk-001", name: "森 久美子", org: "元気えむ薬局・えむ調剤薬局（高松市）", region: "四国", pref: "香川県", station: "ホンマルラジオ新居浜", industry: "医療・薬局・整体・健康", role: "代表取締役・社長・CEO", title: "代表取締役 / 臨床教授", date: "2025/07/06", episode: "ちょ～さ～じゃ～新居浜 第2224回", url: "https://honmaru-radio.com/chousyazya2224/", dxIdea: "調剤薬局の服薬指導メモ整理、健康相談予約管理、患者向けお薬・栄養アドバイス配信アプリ。" },
+      { id: "sk-002", name: "鈴江 応規", org: "古高松薬局（高松市）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "薬剤師・パーソナリティ", date: "2020/04/10", episode: "笑薬のレシピ 第36回", url: "https://honmaru-radio.com/suzue0030/", dxIdea: "在宅配達薬局の配送ルート管理、お薬相談チャットボット、地域健康講座の申込管理。" },
+      { id: "sk-003", name: "野村 勝己", org: "株式会社遠藤青汁高知センター", region: "四国", pref: "高知県", station: "ホンマルラジオ新居浜", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "代表取締役社長", date: "2021/07/19", episode: "ちょ～さ～じゃ～新居浜 第837回", url: "https://honmaru-radio.com/chousyazya0855/", dxIdea: "健康食品の定期購入顧客フォロー、配送スケジュール管理、販促DM・SNS記事自動生成。" },
+      { id: "sk-004", name: "中橋 恵美子", org: "NPO法人 わははネット（香川県）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "福祉・NPO・地域活動", role: "理事・理事長・会長", title: "理事長", date: "2019/11/24", episode: "ちづるん・花きょんの【笑門】第41回", url: "https://honmaru-radio.com/category/honmarukagawa", dxIdea: "子育て支援イベント申込管理、自治体連携レポート作成、スタッフ間情報共有Bトークアプリ。" },
+      { id: "sk-005", name: "町田 ひとみ", org: "まちだ社会保険労務士事務所（香川）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "士業・金融・不動産・保険", role: "代表・オーナー・主宰", title: "特定社会保険労務士", date: "2019/03/28", episode: "Cheer You Up！ 第44回", url: "https://honmaru-radio.com/matida0044/", dxIdea: "顧問先企業からの労務相談一次受付AI、助成金・法改正ニュースレター自動配信アプリ。" },
+      { id: "sk-006", name: "森田 千穂・瑞恵", org: "癒し家・千の森（高松市・よもぎ蒸しサロン）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "美容・サロン・エステ", role: "代表・オーナー・主宰", title: "サロン代表", date: "2019/12/01", episode: "笑門 第43回", url: "https://honmaru-radio.com/category/honmarukagawa", dxIdea: "女性専用サロンの予約管理、初回カウンセリング電子化、回数券・リピート管理アプリ。" },
+      { id: "sk-007", name: "淺原 久美子", org: "Kuu工房（香川県）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "建築・デザイン・アート", role: "代表・オーナー・主宰", title: "工房代表", date: "2020/08/02", episode: "笑門 第52回", url: "https://honmaru-radio.com/category/honmarukagawa", dxIdea: "ハンドメイド・工房作品の受注管理、発送通知自動化、ワークショップ予約アプリ。" },
+      { id: "sk-008", name: "大野 奈緒美", org: "結婚相談所 縁navi（香川県）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "コンサル・教育・研修・スクール", role: "代表・オーナー・主宰", title: "代表", date: "2020/03/29", episode: "笑門 第48回", url: "https://honmaru-radio.com/category/honmarukagawa", dxIdea: "会員面談記録の音声要約、お見合い日程調整、プロフィールPR文のAI作成アプリ。" },
+      { id: "sk-009", name: "大西 佐智", org: "カイロプラクティック施術院（香川）", region: "四国", pref: "香川県", station: "ホンマルラジオかがわ", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "カイロプラクター・院長", date: "2021/02/01", episode: "笑門 第66回", url: "https://honmaru-radio.com/category/honmarukagawa", dxIdea: "施術院の予約リマインド、姿勢チェック記録管理、健康メルマガ自動生成。" },
+      { id: "sk-010", name: "ロス三恵・月姫まどか", org: "ホンマルラジオ美遊空間・四国（高知県四万十市）", region: "四国", pref: "高知県", station: "ホンマルラジオ美遊空間・四国", industry: "IT・メディア・制作", role: "代表・オーナー・主宰", title: "局代表 / MC", date: "2026/12/18", episode: "美遊空間・四国 毎日放送", url: "https://honmaru-radio.com/category/honmarubiyuukuukan", dxIdea: "地域ゲストの番組紹介ページ作成＆YouTube/SNS同時告知の自動化アプリ。" },
+
+      // ==================== 中国（岡山・広島）====================
+      { id: "cg-001", name: "権藤 悠", org: "株式会社キーメッセージ（広島市）", region: "中国", pref: "広島県", station: "ホンマルラジオ広島", industry: "IT・メディア・制作", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2023/09/24", episode: "つながるラジオ 第328回（人とITの力で広島活性）", url: "https://www.honmaru-radio.com/hiroshimatsunagaruradio0328/", dxIdea: "IT支援企業としてブルーランプ導入・開発パートナー連携（共同営業）の最有力候補。" },
+      { id: "cg-002", name: "岡田 拓巳", org: "DOGGY'S QR（広島県）", region: "中国", pref: "広島県", station: "ホンマルラジオ広島", industry: "IT・メディア・制作", role: "代表取締役・社長・CEO", title: "代表（愛犬家社長・エンジニア）", date: "2024/07/13", episode: "つながるラジオ 第618〜621回", url: "https://honmaru-radio.com/hiroshimatsunagaruradio0618/", dxIdea: "ペット関連QRサービス・ECの顧客サポート自動化、および開発協業パートナー候補。" },
+      { id: "cg-003", name: "佐東 祐丞", org: "ちきゅうのうたげ（広島県）", region: "中国", pref: "広島県", station: "ホンマルラジオ広島", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "社長", date: "2024/08/31", episode: "つながるラジオ ゲスト出演", url: "https://honmaru-radio.com/category/honmaruhiroshima", dxIdea: "飲食店・地域コミュニティ事業の予約・イベント集客・食材仕入れ管理アプリ。" },
+      { id: "cg-004", name: "姫井 由美子", org: "ホンマルラジオ岡山局 / 司法書士・行政書士事務所", region: "中国", pref: "岡山県", station: "ホンマルラジオ岡山", industry: "士業・金融・不動産・保険", role: "代表・オーナー・主宰", title: "局代表 / 司法書士・行政書士", date: "2023/12/19", episode: "姫井由美子のコンビニ夢物語 第84回", url: "https://honmaru-radio.com/himei-yume0085/", dxIdea: "司法書士・行政書士事務所の相続・許認可ヒアリング自動化、倫理法人会会員企業へのDX紹介ハブ。" },
+      { id: "cg-005", name: "華房 寛城", org: "はなふさ歯科医院グループ / 岡山市南倫理法人会", region: "中国", pref: "岡山県", station: "ホンマルラジオ岡山", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "院長 / 会長", date: "2023/12/19", episode: "姫井由美子のコンビニ夢物語 第84回", url: "https://honmaru-radio.com/himei-yume0085/", dxIdea: "歯科医院グループの予約リマインド、スタッフ研修マニュアルAIチャット、採用応募管理アプリ。" },
+      { id: "cg-006", name: "ハシガススム", org: "ホンマルラジオ ハシガススム局（岡山県総社市）", region: "中国", pref: "岡山県", station: "ホンマルラジオ岡山", industry: "建築・デザイン・アート", role: "個人事業主・フリーランス・その他", title: "芸術家・局代表", date: "2026/04/30", episode: "ハシガススム暴論塾", url: "https://info.honmaru-radio.com/", dxIdea: "作品ポートフォリオ管理、展示会案内、ファンコミュニティ向けニュースレター自動配信。" },
+
+      // ==================== 近畿（大阪・兵庫・京都）====================
+      { id: "kn-001", name: "髙城 めぐみ", org: "ホンマルラジオ大阪なにわ局", region: "近畿", pref: "大阪府", station: "ホンマルラジオなにわ局", industry: "IT・メディア・制作", role: "代表・オーナー・主宰", title: "局代表・MC・講師", date: "2026/12/07", episode: "めぐみんのなにわ★街歩きDiary♪ 第186回", url: "https://honmaru-radio.com/megumin-naniwadiary0186/", dxIdea: "出演ゲストの音声から番組紹介記事・SNS告知画像を自動生成する局運営効率化アプリ。" },
+      { id: "kn-002", name: "朴 正浩", org: "大阪リバーサイドホテル", region: "近畿", pref: "大阪府", station: "ホンマルラジオなにわ局", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "支配人", date: "2026/12/07", episode: "めぐみんのなにわ★街歩きDiary♪ 第186回", url: "https://honmaru-radio.com/megumin-naniwadiary0186/", dxIdea: "ホテル支配人向けの宿泊レビュー分析・多言語返信案作成・館内イベント案内自動化アプリ。" },
+      { id: "kn-003", name: "大西 孝明", org: "株式会社WABISABI / ホンマルラジオ T・B・C局", region: "近畿", pref: "大阪府", station: "ホンマルラジオ T・B・C", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役 / パーソナリティ", date: "2026/11/27", episode: "新パーソナリティ紹介（近畿地区 T・B・C局）", url: "https://honmaru-radio.com/honmarunews/", dxIdea: "経営者向けの営業リスト管理・商談議事録要約・フォローメール自動作成エージェント。" },
+      { id: "kn-004", name: "松本 吉章", org: "大川創業株式会社（大東市オペラパーク）", region: "近畿", pref: "大阪府", station: "ホンマルラジオDAITOTIME放送局", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "事業責任者", date: "2026/12/19", episode: "クローズアップDAITOTIME", url: "https://honmaru-radio.com/", dxIdea: "商業施設テナント向け売上集計レポート・地域イベント集客LPの高速生成アプリ。" },
+      { id: "kn-005", name: "宮田 博文", org: "株式会社宮田運輸", region: "近畿", pref: "大阪府", station: "わくわくアルファスタジオ", industry: "自動車・運送・サービス業", role: "代表取締役・社長・CEO", title: "代表取締役社長", date: "2021/05/01", episode: "わくわくアルファスタジオ ゲスト出演", url: "https://honmaru-radio.com/category/honmarualphastudio", dxIdea: "運送会社の点呼・日報・車両点検記録をドライバーがスマホBトークから音声報告できる業務アプリ。" },
+      { id: "kn-006", name: "田中 絵音", org: "一般社団法人 日本合コン協会", region: "近畿", pref: "大阪府", station: "ホンマルラジオ大阪ぽんばし", industry: "エンタメ・音楽・出版・スポーツ", role: "理事・理事長・会長", title: "会長", date: "2024/03/01", episode: "Berry Melody 017", url: "https://honmaru-radio.com/category/honmaruosakapon", dxIdea: "イベント参加者の自動マッチング・開催案内・メディア取材対応管理アプリ。" },
+      { id: "kn-007", name: "高木 正和", org: "ヨクスル株式会社", region: "近畿", pref: "大阪府", station: "ホンマルラジオ大阪", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2023/06/01", episode: "夫婦の絆を取り戻す ゲスト出演", url: "https://honmaru-radio.com/category/kinosan/", dxIdea: "法人コンサル・研修事業の顧客管理、提案書・レポート自動生成アプリ。" },
+      { id: "kn-008", name: "磯部 芳久", org: "ホンマルラジオ神戸 出演ゲスト", region: "近畿", pref: "兵庫県", station: "ホンマルラジオ神戸", industry: "コンサル・教育・研修・スクール", role: "講師・コーチ・カウンセラー", title: "専門家ゲスト", date: "2023/11/17", episode: "ホンマルラジオ神戸 番組出演", url: "https://honmaru-radio.com/category/honmarukobe", dxIdea: "コンサル・講師業向けの日報管理・請求書発行・顧客面談メモ整理のBトーク自動化。" },
+
+      // ==================== 関東（東京・千葉・神奈川等）====================
+      { id: "kt-001", name: "河端 ゆきみ", org: "ホンマルラジオ渋谷恵比寿局（東京総本局）", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "コンサル・教育・研修・スクール", role: "代表・オーナー・主宰", title: "局代表・ブランディングプロデューサー", date: "2025/04/01", episode: "所属パーソナリティ35名以上を統括", url: "https://info.honmaru-radio.com/", dxIdea: "収録スケジュール調整・台本作成・出演者プロフィールLP自動生成など、局運営＆プロデュース業務の完全DX化。" },
+      { id: "kt-002", name: "大藤 真理子", org: "株式会社B.E.C. / ホンマルラジオ原宿竹下通り局", region: "関東", pref: "東京都", station: "ホンマルラジオ原宿竹下通り", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "取締役 / 局代表", date: "2026/12/19", episode: "真理子のブリリアントライフ 第319回", url: "https://honmaru-radio.com/", dxIdea: "講座生・セミナー参加者の申込〜決済〜受講フォロー自動化、睡眠・健康講座コンテンツのAIアシスタント化。" },
+      { id: "kt-003", name: "鈴木 稚子", org: "六本木スキンクリニック", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "院長・医学博士", date: "2026/06/27", episode: "サトちゃん&ブレイクスルー⤴︎チャンネル 第21回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "クリニック向け患者FAQ自動応答ボット、施術アフターケア案内、診察後アンケート分析アプリ。" },
+      { id: "kt-004", name: "石田 智子", org: "アイエスデンタルクリニック", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "院長・審美歯科医", date: "2026/06/04", episode: "トモとジェシーの「つたえびと」第138話", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "歯科医院のカウンセリング記録要約、自費診療プラン比較資料の自動生成、リコール予約通知アプリ。" },
+      { id: "kt-005", name: "大川 裕章", org: "HCCソフト株式会社", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "IT・メディア・制作", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2025/06/08", episode: "あなたの人生を虹色に 第97回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "オフショア開発との仕様書翻訳・要件定義ドキュメント自動生成におけるブルーランプ協業候補。" },
+      { id: "kt-006", name: "加藤 賀子", org: "株式会社ウーマンパワー・プロジェクト", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2026/05/23", episode: "サトちゃん&ブレイクスルー⤴︎チャンネル 第20回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "人材育成・研修企業向けのカリキュラム提案書自動生成＆受講後レポート集計アプリ。" },
+      { id: "kt-007", name: "若尾 拓之", org: "株式会社未来総合研究所", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役社長", date: "2025/09/14", episode: "あなたの人生を虹色に 第103回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "経営者コミュニティ会員のマッチング管理、定例会イベント出欠・請求・議事録配信の自動化。" },
+      { id: "kt-008", name: "伊藤 朱子", org: "有限会社伊藤朱子アトリエ", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "建築・デザイン・アート", role: "代表・オーナー・主宰", title: "代表・一級建築士", date: "2025/10/12", episode: "あなたの人生を虹色に 第105回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "設計事務所向けの施主ヒアリング記録整理、空間コンセプト提案書・見積ドラフト自動作成アプリ。" },
+      { id: "kt-009", name: "岩月 淳", org: "株式会社アルラ", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "医療・薬局・整体・健康", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2026/02/08", episode: "あなたの人生を虹色に 第113回（バイオペースト）", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "D2C/メーカー向けの代理店受発注管理、在庫アラート、顧客レビュー分析＆販促文生成アプリ。" },
+      { id: "kt-010", name: "赤松 俊宏", org: "日本鮭ラーメン麺匠赤松", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "飲食・宿泊・観光・食品", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2025/06/01", episode: "レイのほほ笑みチャンネル♡ No.18", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "飲食店舗の仕入れ原価計算・シフト表自動作成・Google口コミ返信自動化をBトークから実行。" },
+      { id: "kt-011", name: "乳井 遼", org: "株式会社ミライエース", region: "関東", pref: "東京都", station: "ホンマルラジオ縁コネクト", industry: "エンタメ・音楽・出版・スポーツ", role: "代表取締役・社長・CEO", title: "代表取締役・編集長", date: "2026/12/20", episode: "☆りょう社長☆ 夢の靴音 第8話", url: "https://honmaru-radio.com/", dxIdea: "出版・ライティング事業向けの取材文字起こし→構成案→原稿ドラフト生成エージェント。" },
+      { id: "kt-012", name: "濱口 和久", org: "拓殖大学防災教育研究センター / 防災教育推進協会", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "福祉・NPO・地域活動", role: "理事・理事長・会長", title: "特任教授・理事長", date: "2026/12/18", episode: "濱口和久のまいにち防災 第10回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "講演・自治体向け防災資料の検索データベース化、企業向けBCPチェック診断Webアプリ。" },
+      { id: "kt-013", name: "吉野 匠", org: "株式会社終活の窓口", region: "関東", pref: "東京都", station: "ホンマルラジオAMOR", industry: "福祉・NPO・地域活動", role: "代表取締役・社長・CEO", title: "代表取締役（老舗葬儀社5代目）", date: "2021/05/20", episode: "声で遺す 人生のはなまるRADIO 第1回", url: "https://honmaru-radio.com/hanamaru/?nowMonth=-", dxIdea: "終活・相続相談の事前ヒアリングAIチャット＆家族共有用「デジタル終活ノート」アプリ。" },
+      { id: "kt-014", name: "青地 直樹", org: "株式会社新川崎雲山堂", region: "関東", pref: "神奈川県", station: "ホンマルラジオ東京総本局", industry: "士業・金融・不動産・保険", role: "代表取締役・社長・CEO", title: "代表取締役社長", date: "2023/02/01", episode: "経営者ストーリーズ", url: "https://honmaru-radio.com/category/MITOS/", dxIdea: "不動産・地域密着企業向けの契約書類チェック補助＆物件紹介文自動作成アプリ。" },
+      { id: "kt-015", name: "澤樹 潤", org: "ホンマルラジオ千葉局", region: "関東", pref: "千葉県", station: "ホンマルラジオ千葉", industry: "エンタメ・音楽・出版・スポーツ", role: "代表・オーナー・主宰", title: "局代表・タレント", date: "2021/09/25", episode: "情熱チャンネル北海道！第304回", url: "https://honmaru-radio.com/category/honmaruchiba", dxIdea: "地域店舗取材記事・紹介ページの自動生成＆SNSマルチ投稿エージェント。" },
+      { id: "kt-016", name: "水野 志音", org: "株式会社スペースクロス", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "美容・サロン・エステ", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2025/03/07", episode: "つたえびと 第135話", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "美容商材・サロン向け顧客カウンセリング＆アフターフォロー自動化アプリ。" },
+      { id: "kt-017", name: "平松 幸恵", org: "S.T.G合同会社 / 鍼心～はりごころ～", region: "関東", pref: "東京都", station: "ホンマルラジオ東京総本局", industry: "医療・薬局・整体・健康", role: "代表・オーナー・主宰", title: "代表社員・施術院代表", date: "2025/05/11", episode: "あなたの人生を虹色に 第95回", url: "https://honmaru-radio.com/category/honmarushibuyaebisu", dxIdea: "鍼灸院の予約管理・施術記録音声入力・セルフケア指導メッセージ自動送信。" },
+
+      // ==================== 中部（静岡・新潟・愛知等）====================
+      { id: "cb-001", name: "山本 健一郎", org: "講演家・著者（静岡県）", region: "中部", pref: "静岡県", station: "ホンマルラジオ 声と音の図書館ラジオ", industry: "エンタメ・音楽・出版・スポーツ", role: "講師・コーチ・カウンセラー", title: "著者・講演家", date: "2026/12/20", episode: "きっかけの1ページへようこそ♪ 第40回", url: "https://honmaru-radio.com/", dxIdea: "学校・施設からの講演依頼受付フォーム〜日程調整〜見積・請求書自動発行アプリ。" },
+      { id: "cb-002", name: "旅するNiigata 運営代表", org: "ホンマルラジオ 旅するNiigata☆オミセStory", region: "中部", pref: "新潟県", station: "ホンマルラジオ 旅するNiigata", industry: "飲食・宿泊・観光・食品", role: "代表・オーナー・主宰", title: "局代表・店舗取材", date: "2026/01/19", episode: "新潟エリア地域店舗ストーリー発信", url: "https://honmaru-radio.com/", dxIdea: "取材先飲食店・小売店向けの「店舗PRページ＋Instagram投稿＋Googleマップ対策」一括生成エージェント。" },
+
+      // ==================== 九州・沖縄（福岡・長崎・沖縄等）====================
+      { id: "ky-001", name: "川添 敏己", org: "オーナーズスタイル福岡株式会社", region: "九州・沖縄", pref: "福岡県", station: "ホンマルラジオ博多", industry: "士業・金融・不動産・保険", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2019/04/30", episode: "ALLライフコーチングチャンネル 第41回", url: "https://honmaru-radio.com/category/honmaruhakata", dxIdea: "不動産オーナー向けの修繕履歴管理・収支シミュレーション資料の自動生成アプリ。" },
+      { id: "ky-002", name: "神谷 誠", org: "株式会社スタッフエージェント", region: "九州・沖縄", pref: "福岡県", station: "ホンマルラジオ博多", industry: "コンサル・教育・研修・スクール", role: "代表取締役・社長・CEO", title: "代表取締役", date: "2019/08/31", episode: "ホンマルキタキュー 第24回", url: "https://honmaru-radio.com/category/honmaruhakata", dxIdea: "人材派遣・紹介会社向けの求職者マッチング支援、勤怠・請求データ突合の自動化アプリ。" },
+      { id: "ky-003", name: "石部 順一", org: "一般社団法人 日本アスリートウォーキング協会", region: "九州・沖縄", pref: "福岡県", station: "ホンマルラジオ博多", industry: "医療・薬局・整体・健康", role: "代表・オーナー・主宰", title: "代表", date: "2020/02/13", episode: "ALLライフコーチングチャンネル 第48回", url: "https://honmaru-radio.com/category/honmaruhakata", dxIdea: "協会ビジネス向けの認定講師管理・検定試験申込〜合格証発行の自動化システム。" },
+      { id: "ky-004", name: "森 優洵", org: "一般社団法人 ジャパンストレスクリア・プロフェッショナル協会", region: "九州・沖縄", pref: "沖縄県", station: "ホンマルラジオ沖縄", industry: "コンサル・教育・研修・スクール", role: "理事・理事長・会長", title: "理事", date: "2019/03/29", episode: "水葵暁子の「ＹＯＵ！出ちゃいなよ！」第36回", url: "https://honmaru-radio.com/category/honmaruokinawa", dxIdea: "全国トレーナー向けの顧客セッション管理・教材PDF検索AIエージェント。" },
+      { id: "ky-005", name: "長崎さとまり元気スタジオ代表", org: "ホンマルラジオ長崎さとまり元気スタジオ局", region: "九州・沖縄", pref: "長崎県", station: "ホンマルラジオ長崎さとまり元気スタジオ", industry: "福祉・NPO・地域活動", role: "代表・オーナー・主宰", title: "局代表", date: "2026/01/18", episode: "元旦開局・長崎地域活性化ラジオ", url: "https://honmaru-radio.com/", dxIdea: "地域イベント・市民活動の出欠管理、スポンサー企業向けレポート自動作成アプリ。" },
+
+      // ==================== 北海道・東北 ====================
+      { id: "hk-001", name: "土田 正一郎", org: "精神科クリニック（北海道）", region: "北海道・東北", pref: "北海道", station: "ホンマルラジオ北海道", industry: "医療・薬局・整体・健康", role: "院長・医師・薬剤師・専門家", title: "精神科医", date: "2023/07/22", episode: "精神科医のひとりごとシリーズ 第195回", url: "https://honmaru-radio.com/category/honmaruhokkaido", dxIdea: "医療・講演活動向けの講演依頼スケジュール管理、ブログ・音声コンテンツの文字起こし整理エージェント。" },
+      { id: "hk-002", name: "大西 百合江", org: "東京リーガルマインド札幌本校", region: "北海道・東北", pref: "北海道", station: "ホンマルラジオ北海道", industry: "コンサル・教育・研修・スクール", role: "代表・オーナー・主宰", title: "札幌本校 責任者", date: "2023/04/10", episode: "第191回（キャリア支援）", url: "https://honmaru-radio.com/category/honmaruhokkaido", dxIdea: "資格スクール・キャリア支援向けの受講生面談予約管理・学習進捗フォロー自動化アプリ。" },
+      { id: "hk-003", name: "今井 洋子", org: "カウンセリング・講座運営（北海道）", region: "北海道・東北", pref: "北海道", station: "ホンマルラジオ北海道", industry: "コンサル・教育・研修・スクール", role: "講師・コーチ・カウンセラー", title: "離婚カウンセラー・養成講座主宰", date: "2023/01/24", episode: "情熱チャンネル北海道！第325回", url: "https://honmaru-radio.com/category/honmaruhokkaido", dxIdea: "個人相談の事前ヒアリングフォーム＋養成講座の受講生サポート用AIチャットボット。" },
+      { id: "hk-004", name: "菊地 美幸", org: "ハーブセラピスト（北海道）", region: "北海道・東北", pref: "北海道", station: "ホンマルラジオ北海道", industry: "美容・サロン・エステ", role: "個人事業主・フリーランス・その他", title: "ハーブセラピスト", date: "2021/10/11", episode: "情熱チャンネル北海道！第305回", url: "https://honmaru-radio.com/category/honmaruhokkaido", dxIdea: "ハーブブレンド診断フォーム＋EC注文管理・顧客別レシピ提案アプリ。" }
+    ];
+
+    const STORAGE_KEY_STATUS = "honmaru_dx_statuses_v2";
+    const STORAGE_KEY_CUSTOM = "honmaru_dx_custom_guests_v2";
+
+    let guests = [];
+    let statuses = {};
+    let isTableView = false;
+
+    function loadData() {
+      try { statuses = JSON.parse(localStorage.getItem(STORAGE_KEY_STATUS) || "{}"); } catch { statuses = {}; }
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]"); } catch { custom = []; }
+      guests = [...custom, ...INITIAL_GUESTS];
+    }
+
+    function populateFilterOptions() {
+      const prefs = [...new Set(guests.map(g => g.pref))].sort((a, b) => {
+        if (a === "愛媛県") return -1;
+        if (b === "愛媛県") return 1;
+        return a.localeCompare(b, "ja");
+      });
+      const industries = [...new Set(guests.map(g => g.industry))].sort();
+      const roles = [...new Set(guests.map(g => g.role))].sort();
+
+      document.getElementById("filter-pref").innerHTML =
+        '<option value="">すべての都道府県</option>' +
+        prefs.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+
+      document.getElementById("filter-industry").innerHTML =
+        '<option value="">すべての業種</option>' +
+        industries.map(i => `<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join("");
+
+      document.getElementById("filter-role").innerHTML =
+        '<option value="">すべての役職</option>' +
+        roles.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+    }
+
+    function getStatus(id) { return statuses[id] || "未アプローチ"; }
+    function setStatus(id, val) {
+      statuses[id] = val;
+      localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statuses));
+      applyFilters();
+    }
+
+    function statusClass(s) {
+      switch (s) {
+        case "アポ打診中": return "status-contact";
+        case "商談中": return "status-meeting";
+        case "提案済み": return "status-proposed";
+        case "成約": return "status-won";
+        default: return "status-none";
+      }
+    }
+
+    function quickFilter(mode, val) {
+      if (mode === "all") {
+        document.getElementById("filter-region").value = "";
+        document.getElementById("filter-pref").value = "";
+      } else if (mode === "pref") {
+        document.getElementById("filter-region").value = "";
+        document.getElementById("filter-pref").value = val;
+      } else if (mode === "region") {
+        document.getElementById("filter-pref").value = "";
+        document.getElementById("filter-region").value = val;
+      }
+      applyFilters();
+    }
+
+    function syncChipHighlight() {
+      const region = document.getElementById("filter-region").value;
+      const pref = document.getElementById("filter-pref").value;
+      document.querySelectorAll("#region-chips .chip").forEach(btn => {
+        const m = btn.dataset.mode;
+        const v = btn.dataset.val || "";
+        let active = false;
+        if (m === "all" && !region && !pref) active = true;
+        if (m === "pref" && pref === v) active = true;
+        if (m === "region" && !pref && region === v) active = true;
+        btn.classList.toggle("active", active);
+      });
+    }
+
+    function getFilteredGuests() {
+      const region = document.getElementById("filter-region").value;
+      const pref = document.getElementById("filter-pref").value;
+      const industry = document.getElementById("filter-industry").value;
+      const role = document.getElementById("filter-role").value;
+      const status = document.getElementById("filter-status").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+
+      syncChipHighlight();
+
+      return guests.filter(g => {
+        if (region && g.region !== region) return false;
+        if (pref && g.pref !== pref) return false;
+        if (industry && g.industry !== industry) return false;
+        if (role && g.role !== role) return false;
+        if (status && getStatus(g.id) !== status) return false;
+        if (q) {
+          const hay = `${g.name} ${g.org} ${g.region} ${g.pref} ${g.station} ${g.industry} ${g.role} ${g.title} ${g.episode} ${g.dxIdea}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyFilters() {
+      const filtered = getFilteredGuests();
+      renderKPIs(filtered);
+      renderGuests(filtered);
+    }
+
+    function renderKPIs(filtered) {
+      document.getElementById("kpi-filtered").textContent = filtered.length;
+      document.getElementById("kpi-total-note").textContent = `全 ${guests.length} 件の収録データ中`;
+      document.getElementById("result-num").textContent = filtered.length;
+
+      const shikokuCount = filtered.filter(g => g.region === "四国").length;
+      document.getElementById("kpi-shikoku").textContent = shikokuCount;
+
+      const execCount = filtered.filter(g =>
+        ["代表取締役・社長・CEO", "代表・オーナー・主宰", "理事・理事長・会長", "院長・医師・薬剤師・専門家"].includes(g.role)
+      ).length;
+      document.getElementById("kpi-exec").textContent = execCount;
+
+      const activeCount = guests.filter(g => getStatus(g.id) !== "未アプローチ").length;
+      document.getElementById("kpi-active").textContent = activeCount;
+    }
+
+    function renderGuests(list) {
+      const cardsEl = document.getElementById("guest-cards-container");
+      const tbodyEl = document.getElementById("guest-table-body");
+
+      if (list.length === 0) {
+        cardsEl.innerHTML = `<div class="section-card" style="grid-column: 1 / -1; text-align:center; padding:40px;">
+          <p style="font-size:15px; font-weight:700; color:var(--text-muted);">条件に一致する出演者が見つかりませんでした。</p>
+          <button class="btn" style="margin-top:12px;" onclick="resetFilters()">条件をリセット</button>
+        </div>`;
+        tbodyEl.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px;">該当データなし</td></tr>`;
+        return;
+      }
+
+      const statusOptions = ["未アプローチ", "アポ打診中", "商談中", "提案済み", "成約"];
+
+      cardsEl.innerHTML = list.map(g => {
+        const st = getStatus(g.id);
+        return `
+          <article class="guest-card">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge badge-region">${escapeHtml(g.region)}</span>
+                  <span class="badge badge-pref">${escapeHtml(g.pref)}</span>
+                  <span class="badge badge-industry">${escapeHtml(g.industry)}</span>
+                  <span class="badge badge-role">${escapeHtml(g.role)}</span>
+                </div>
+                <span class="badge badge-date">${escapeHtml(g.date || "")}</span>
+              </div>
+              <div class="guest-name">${escapeHtml(g.name)}</div>
+              <div class="guest-org">${escapeHtml(g.org)} ｜ ${escapeHtml(g.title)}</div>
+            </div>
+
+            <div class="episode-box">
+              <div class="episode-station">📻 ${escapeHtml(g.station)}</div>
+              <div>${escapeHtml(g.episode)}</div>
+            </div>
+
+            <div class="dx-box">
+              <div class="dx-label">💡 ブルーランプ DX提案ポイント</div>
+              <div class="dx-text">${escapeHtml(g.dxIdea)}</div>
+            </div>
+
+            <div class="card-footer">
+              <select class="status-select ${statusClass(st)}" onchange="setStatus('${g.id}', this.value)">
+                ${statusOptions.map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+              <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener" class="btn" style="padding:5px 10px; font-size:12px;">番組ページ ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      tbodyEl.innerHTML = list.map(g => {
+        const st = getStatus(g.id);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(g.name)}</strong><br><span style="font-size:12px; color:var(--text-light);">${escapeHtml(g.org)}</span></td>
+            <td><span class="badge badge-region">${escapeHtml(g.region)}</span> <span class="badge badge-pref">${escapeHtml(g.pref)}</span><br><span style="font-size:12px;">${escapeHtml(g.station)}</span></td>
+            <td><span class="badge badge-industry">${escapeHtml(g.industry)}</span></td>
+            <td><span class="badge badge-role">${escapeHtml(g.role)}</span><br><span style="font-size:12px;">${escapeHtml(g.title)}</span></td>
+            <td><div style="font-size:12.5px;">${escapeHtml(g.episode)}</div><div style="font-size:11.5px; color:var(--text-light);">${escapeHtml(g.date || "")}</div></td>
+            <td style="max-width:280px; font-size:12.5px;">${escapeHtml(g.dxIdea)}</td>
+            <td>
+              <select class="status-select ${statusClass(st)}" onchange="setStatus('${g.id}', this.value)">
+                ${statusOptions.map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleView() {
+      isTableView = !isTableView;
+      document.getElementById("guest-cards-container").style.display = isTableView ? "none" : "grid";
+      document.getElementById("guest-table-container").style.display = isTableView ? "block" : "none";
+      document.getElementById("view-toggle-btn").textContent = isTableView ? "🗂 カード表示に切替" : "📊 テーブル表示に切替";
+    }
+
+    function resetFilters() {
+      document.getElementById("filter-region").value = "";
+      document.getElementById("filter-pref").value = "";
+      document.getElementById("filter-industry").value = "";
+      document.getElementById("filter-role").value = "";
+      document.getElementById("filter-status").value = "";
+      document.getElementById("filter-search").value = "";
+      applyFilters();
+    }
+
+    function exportCSV() {
+      const filtered = getFilteredGuests();
+      const headers = ["氏名", "会社・団体", "地域", "都道府県", "放送局", "業種", "役職区分", "詳細肩書", "公開日", "番組・テーマ", "DX提案ポイント", "営業ステータス", "URL"];
+      const rows = filtered.map(g => [
+        g.name, g.org, g.region, g.pref, g.station, g.industry, g.role, g.title, g.date, g.episode, g.dxIdea, getStatus(g.id), g.url
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+
+      const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "honmaru_dx_targets.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openAddModal() { document.getElementById("add-modal").classList.add("open"); }
+    function closeAddModal() { document.getElementById("add-modal").classList.remove("open"); }
+    function saveNewGuest() {
+      const name = document.getElementById("new-name").value.trim();
+      if (!name) { alert("氏名を入力してください"); return; }
+
+      const newGuest = {
+        id: "custom-" + Date.now(),
+        name,
+        org: document.getElementById("new-org").value.trim() || "個人事業主・店舗",
+        region: document.getElementById("new-region").value,
+        pref: document.getElementById("new-pref").value.trim() || "愛媛県",
+        station: document.getElementById("new-station").value.trim() || "ホンマルラジオ愛媛",
+        industry: document.getElementById("new-industry").value,
+        role: document.getElementById("new-role").value,
+        title: document.getElementById("new-title").value.trim() || "代表",
+        date: new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+        episode: document.getElementById("new-episode").value.trim() || "出演番組",
+        url: "https://honmaru-radio.com/searchlist/",
+        dxIdea: document.getElementById("new-dx").value.trim() || "Bトーク連携による業務自動化アプリ提案"
+      };
+
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]"); } catch {}
+      custom.unshift(newGuest);
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(custom));
+
+      guests.unshift(newGuest);
+      populateFilterOptions();
+      applyFilters();
+      closeAddModal();
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-org").value = "";
+      document.getElementById("new-dx").value = "";
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
+      document.querySelector(`.nav-tab[data-page="${pageId}"]`).classList.add("active");
+      window.location.hash = pageId;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    loadData();
+    populateFilterOptions();
+    applyFilters();
+    if (window.location.hash === "#bluelamp") { switchPage("bluelamp"); }
+  </script>
+</body>
+</html>
